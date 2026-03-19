@@ -2,99 +2,85 @@
 <html lang="he">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Love Game</title>
+
   <style>
     body {
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
       text-align: center;
+      font-family: Arial;
+      margin-top: 80px;
       background-color: #fff0f5;
       overflow: hidden;
     }
 
-    .container {
-      margin-top: 60px;
-    }
-
-    img {
-      width: 280px;
-      max-width: 80%;
-      border-radius: 20px;
-    }
-
     h1 {
-      font-size: 48px;
-      margin-top: 30px;
-      color: #333;
+      font-size: 50px;
     }
 
-    .buttons {
-      margin-top: 30px;
-      position: relative;
-      height: 200px;
+    .emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
     }
 
     button {
-      padding: 15px 35px;
-      font-size: 24px;
+      padding: 15px 30px;
+      font-size: 20px;
+      margin: 20px;
+      border-radius: 20px;
       border: none;
-      border-radius: 18px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
     }
 
-    #yesBtn {
+    #yes {
       background-color: #ff4da6;
       color: white;
-      margin-right: 20px;
     }
 
-    #noBtn {
+    #no {
       background-color: #ff66b2;
       color: white;
       position: absolute;
     }
-
-    .emoji {
-      font-size: 30px;
-      margin-top: 10px;
-    }
   </style>
 </head>
+
 <body>
 
-  <div class="container">
-    <img src="https://media.tenor.com/4Xlr1qXzJ3MAAAAC/cute-bear.gif" alt="cute bear">
-    <div class="emoji">💖 🧸 ✨</div>
-    <h1>Do you love me?</h1>
+<div class="emoji">💖 🧸 💕</div>
 
-    <div class="buttons">
-      <button id="yesBtn">Yes</button>
-      <button id="noBtn">No</button>
-    </div>
-  </div>
+<h1>Do you love me?</h1>
 
-  <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
+<button id="yes">Yes</button>
+<button id="no">No</button>
 
-    noBtn.addEventListener("mouseover", () => {
-      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
 
-      const randomX = Math.random() * maxX;
-      const randomY = Math.random() * maxY;
+  function moveButton() {
+    const padding = 20;
 
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
-    });
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
 
-    yesBtn.addEventListener("click", () => {
-      window.location.href = "yes.html";
-    });
-  </script>
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    moveButton();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    window.location.href = "yes.html";
+  });
+</script>
 
 </body>
 </html>
